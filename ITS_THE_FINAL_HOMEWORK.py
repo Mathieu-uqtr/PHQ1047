@@ -4,4 +4,4 @@ import scipy
 import matplotlib.pyplot as plt
 import matplotlib.animation as mpa 
 
-test
+x = 1010101 
