@@ -4,4 +4,4 @@ import scipy
 import matplotlib.pyplot as plt
 import matplotlib.animation as mpa 
 
-x = 1010101 
+y = 1223333
