@@ -64,8 +64,8 @@ class Camion:
 
         vP_abs = np.sqrt(vx_P ** 2 + vy_P ** 2)
 
-        dFx = -self.n * vx_P / (vP_abs + 1e-10) # 1e-8 to avoid division by zero
-        dFy = -self.n * vy_P / (vP_abs + 1e-10)
+        dFx = -self.n * vx_P / (vP_abs)
+        dFy = -self.n * vy_P / (vP_abs)
 
     # Intégration par la méthode de la valeur moyenne¸
         Fx = self.area * np.mean(dFx)
