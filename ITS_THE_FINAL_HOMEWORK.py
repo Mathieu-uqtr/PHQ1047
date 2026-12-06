@@ -7,7 +7,7 @@ rng = np.random.default_rng()
 
 # A) Module camion.py
 
-# Force totale F & Torque
+# Force de Friction et Torque
 class Camion:
     def __init__(self, m, v0, theta0, omega0, L=10.0, W=2.5, n=800.0, alpha=25.0, N=1000):
 
@@ -67,7 +67,7 @@ class Camion:
         dFx = -self.n * vx_P / (vP_abs)
         dFy = -self.n * vy_P / (vP_abs)
 
-    # Intégration par la méthode de la valeur moyenne¸
+    # Intégration par la méthode de la valeur moyenne
         Fx = self.area * np.mean(dFx)
         Fy = self.area * np.mean(dFy)
         Force = np.sqrt(Fx ** 2 + Fy ** 2)
