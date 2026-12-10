@@ -13,15 +13,15 @@ class Camion:
         # Paramètres du camion
         self.m = m
         self.v0 = v0 / 3.6 #convertion from km/h to m/s
-        self.theta0 = theta0
-        self.theta0 = np.radians(theta0)
+        #self.theta0 = theta0 #whats the point of this line? 
+        self.theta0 = np.radians(theta0) #change theta in radians
         self.omega0 = omega0
 
-        self.L = L
+        self.L = L 
         self.W = W
         self.area = L * W
         self.n = n
-        self.alpha = np.radians(alpha)
+        self.alpha = np.radians(alpha) #converts to radians
         self.N = N
 
         # Conditions initiales
