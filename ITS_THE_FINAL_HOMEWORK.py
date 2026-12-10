@@ -12,7 +12,7 @@ class Camion:
 
         # Paramètres du camion
         self.m = m
-        self.v0 = v0
+        self.v0 = v0 / 3.6 #convertion from km/h to m/s
         self.theta0 = theta0
         self.theta0 = np.radians(theta0)
         self.omega0 = omega0
@@ -125,9 +125,9 @@ class Camion:
         animated_plot, = axis.plot([], []) #stole this from a youtube video, according to video: coma is to extract the element 
                                            # of the array 
 
-        axis.set_xlim([min(initial_state[:,0] - 15), max(initial_state[:,0]) + 15]) #min and max point for all row in the x
-        axis.set_ylim([min(initial_state[:,1] - 15), max(initial_state[:,1]) + 15]) #min and max point for all the row in the y 
-                                                                                #added a +15 to be safe
+        axis.set_xlim([min(initial_state[:,0] - self.L), max(initial_state[:,0]) + self.L]) #min and max point for all row in the x
+        axis.set_ylim([min(initial_state[:,1] - self.L), max(initial_state[:,1]) + self.L]) #min and max point for all the row in the y 
+                                                                                #added a self.L for margin
 
         def update_data(frame):
             x = initial_state[frame, 0] #X coordinate
@@ -148,6 +148,7 @@ class Camion:
                                  interval = dt, 
                                  repeat = False
                                  )
+        ani.save("truck.gif", fps=int(1/dt))
 
         plt.show()
 #Good youtube tutorial https://www.youtube.com/watch?v=nT16-yQrnFk
