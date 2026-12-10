@@ -124,10 +124,11 @@ class Camion:
         axis.set_aspect('equal')
         animated_plot, = axis.plot([], []) #stole this from a youtube video, according to video: coma is to extract the element 
                                            # of the array 
-
+        axis.set_xlabel('position (m)')
+        axis.set_ylabel('position (m)')
         axis.set_xlim([min(initial_state[:,0] - self.L), max(initial_state[:,0]) + self.L]) #min and max point for all row in the x
         axis.set_ylim([min(initial_state[:,1] - self.L), max(initial_state[:,1]) + self.L]) #min and max point for all the row in the y 
-                                                                                #added a self.L for margin
+                                                                                            #added a self.L for margin
 
         def update_data(frame):
             x = initial_state[frame, 0] #X coordinate

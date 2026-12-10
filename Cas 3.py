@@ -14,6 +14,6 @@ def main():
         N = 1000     #iteration per seconds (in this case, converts to ms)
         )
 
-    my_truck.simulate(t0=0.0, tf=10.0, dt=0.01)
+    my_truck.simulate(t0=0.0, tf=20.0, dt=0.05)
 
 main()
